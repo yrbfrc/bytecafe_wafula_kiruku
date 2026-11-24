@@ -2,50 +2,237 @@
    The Byte Café – Team stylesheet
    Team members (Driver / Navigator):
      1. ______________________   2. ______________________
-   Write your CSS in the sections below. Keep the comments!
-   Add a short comment above every rule explaining WHY you wrote it.
    ===================================================================== */
 
-/* ---------- PART 4: Custom properties (colours, radius) ---------- */
+/* ---------- Custom properties ---------- */
 :root {
-  /* e.g. --brown: #6b3e26; */
+  --cream: #fff9ed;
+  --paper: #ffffff;
+  --brown: #55321f;
+  --brown-dark: #332016;
+  --coffee: #8a5a3b;
+  --orange: #d97735;
+  --orange-dark: #b95d23;
+  --gold: #f3c968;
+  --ink: #302821;
+  --muted: #716558;
+  --line: #e8dccb;
+  --radius: 12px;
+  --shadow: 0 10px 30px rgba(85, 50, 31, 0.10);
 }
 
-/* ---------- PART 5: Box model reset ---------- */
+/* Reset margins and make sizing predictable. */
+*, *::before, *::after { box-sizing: border-box; }
 
+/* Improve keyboard scrolling and avoid the header covering anchors. */
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 
-/* ---------- PART 4: Typography & colour (body, headings, links) ---------- */
+/* Set the café's warm base typography and page colours. */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--cream);
+}
 
+/* Remove default heading margins and keep a consistent visual hierarchy. */
+h1, h2, h3, p { margin-top: 0; }
+h1 { font-size: clamp(2.3rem, 7vw, 5rem); line-height: 1.05; }
+h2 { color: var(--brown); font-size: clamp(1.8rem, 4vw, 2.5rem); }
+h3 { color: var(--brown); }
 
-/* ---------- PART 7 & 9: Header (flexbox + sticky) ---------- */
+/* Make links inherit and visibly respond to interaction. */
+a { color: inherit; }
+a:focus-visible, input:focus-visible, textarea:focus-visible, button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
 
+/* Keep the header readable and accessible while scrolling. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+  padding: 0.75rem clamp(1rem, 5vw, 4rem);
+  background: rgba(255, 249, 237, 0.96);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+}
 
-/* ---------- PART 6 & 7: Navigation list ---------- */
+/* Style the brand as a compact flex item. */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--brown);
+  font-size: 1.15rem;
+  font-weight: 800;
+  text-decoration: none;
+}
 
+/* Reset list spacing and lay navigation links horizontally. */
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav-list a {
+  display: block;
+  padding: 0.45rem 0.25rem;
+  color: var(--brown);
+  font-weight: 700;
+  text-decoration: none;
+}
+.nav-list a:hover { color: var(--orange-dark); }
 
-/* ---------- Hero & buttons ---------- */
+/* Create a warm, roomy hero introduction. */
+.hero {
+  min-height: 460px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 5rem 1.25rem;
+  color: var(--paper);
+  background:
+    radial-gradient(circle at 15% 20%, rgba(243, 201, 104, 0.30), transparent 25%),
+    linear-gradient(135deg, var(--brown-dark), var(--coffee));
+}
+.hero h1 { max-width: 900px; margin: 0 auto 1rem; }
+.tagline { max-width: 650px; margin: 0 auto 1.75rem; font-size: clamp(1.05rem, 2vw, 1.35rem); }
 
+/* Give calls to action a clear, consistent button treatment. */
+.btn {
+  display: inline-block;
+  min-height: 44px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.75rem 1.35rem;
+  font: inherit;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-primary { color: var(--brown-dark); background: var(--gold); }
+.btn-primary:hover { background: #ffda7d; transform: translateY(-2px); }
 
-/* ---------- Main sections ---------- */
+/* Add consistent spacing to all main content sections. */
+main section { padding: clamp(3rem, 7vw, 5.5rem) clamp(1rem, 7vw, 6rem); }
+main section:nth-child(even) { background: var(--paper); }
+main section h2 { text-align: center; margin-bottom: 2rem; }
 
+/* Arrange specials responsively with a three-column grid. */
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+  max-width: 1100px;
+  margin: 0 auto;
+}
 
-/* ---------- PART 8: Cards (grid) ---------- */
+/* Make each menu card a self-contained, elevated panel. */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.card img { width: 100%; max-height: 190px; object-fit: contain; margin-bottom: 0.75rem; }
+.card p { color: var(--muted); }
+.card .price { margin-top: auto; margin-bottom: 0; color: var(--orange-dark); font-size: 1.15rem; font-weight: 900; }
 
+/* Add a badge without affecting card layout flow. */
+.badge {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  z-index: 1;
+  border-radius: 999px;
+  padding: 0.35rem 0.65rem;
+  color: var(--paper);
+  background: var(--orange);
+  font-size: 0.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
 
-/* ---------- PART 5 & 9: Card box model + badge ---------- */
+/* Keep wide tables usable on small screens. */
+.table-wrap { max-width: 1000px; margin: 0 auto; overflow-x: auto; border-radius: var(--radius); box-shadow: var(--shadow); }
+.menu-table { width: 100%; min-width: 620px; border-collapse: collapse; background: var(--paper); }
+.menu-table caption { padding: 0.75rem; color: var(--muted); text-align: right; caption-side: bottom; }
+.menu-table th, .menu-table td { padding: 1rem; border-bottom: 1px solid var(--line); text-align: left; }
+.menu-table th { color: var(--paper); background: var(--brown); }
+.menu-table tbody tr:nth-child(even) { background: #faf4ea; }
+.menu-table td:last-child, .menu-table th:last-child { text-align: right; }
 
+/* Style events and features for easy scanning. */
+.events { max-width: 100%; }
+.event-list, .feature-list { max-width: 760px; margin: 0 auto 2.5rem; padding-left: 1.5rem; }
+.event-list li, .feature-list li { padding: 0.55rem 0; }
+.event-list li::marker { color: var(--orange); font-weight: 900; }
+.feature-list { list-style: "✓  "; }
+.events h3 { max-width: 760px; margin: 0 auto 0.75rem; text-align: left; }
+.tag { display: inline-block; margin-left: 0.35rem; border-radius: 999px; padding: 0.15rem 0.55rem; color: var(--brown); background: var(--gold); font-size: 0.75rem; }
 
-/* ---------- PART 6: Menu table ---------- */
+/* Use grid to create a simple two-column booking form. */
+.booking-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+.field { display: flex; flex-direction: column; gap: 0.35rem; }
+.field label { color: var(--brown); font-weight: 800; }
+.field input, .field textarea { width: 100%; border: 1px solid #cdbca6; border-radius: 8px; padding: 0.75rem; font: inherit; background: #fffdf8; }
+.field textarea { resize: vertical; }
+.message-field { grid-column: 1 / -1; }
+.booking-form .btn { justify-self: start; }
 
+/* Close the page with a dark, compact footer. */
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem clamp(1rem, 5vw, 4rem);
+  color: #eee1d2;
+  background: var(--brown-dark);
+}
+.site-footer p { margin: 0; }
 
-/* ---------- PART 6: Lists ---------- */
+/* Stack and simplify layouts for mobile screens. */
+@media (max-width: 720px) {
+  .site-header { align-items: flex-start; gap: 0.5rem; }
+  .logo span { display: none; }
+  .nav-list { flex-wrap: wrap; justify-content: flex-end; gap: 0.15rem 0.65rem; }
+  .nav-list a { font-size: 0.9rem; }
+  .hero { min-height: 400px; }
+  .card-list { grid-template-columns: 1fr; max-width: 420px; }
+  .booking-form { grid-template-columns: 1fr; }
+  .message-field { grid-column: auto; }
+  .site-footer { flex-direction: column; text-align: center; }
+}
 
-
-/* ---------- PART 8: Booking form (grid) ---------- */
-
-
-/* ---------- Footer ---------- */
-
-
-/* ---------- PART 10: Responsive design ---------- */
-/* @media (max-width: 640px) { ... } */
+/* Tighten navigation further on very small phones. */
+@media (max-width: 420px) {
+  .site-header { padding-inline: 0.75rem; }
+  .nav-list a { padding-inline: 0.15rem; }
+  main section { padding-inline: 1rem; }
+}
